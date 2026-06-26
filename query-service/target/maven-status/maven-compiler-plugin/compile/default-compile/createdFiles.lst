@@ -1,0 +1,14 @@
+com/poc/query/tools/EventAuditResponse.class
+com/poc/query/QueryServiceApplication.class
+com/poc/query/repository/EventAuditRepository.class
+com/poc/query/tools/OrderPlacedEvent.class
+com/poc/query/config/KafkaConsumerConfig.class
+com/poc/query/entity/OrderViewEntity.class
+com/poc/query/service/OrderQueryService.class
+com/poc/query/controller/EventAuditController.class
+com/poc/query/controller/OrderQueryController.class
+com/poc/query/config/SecurityConfig.class
+com/poc/query/entity/EventAuditEntity.class
+com/poc/query/tools/OrderViewResponse.class
+com/poc/query/service/EventProjectionService.class
+com/poc/query/repository/OrderViewRepository.class

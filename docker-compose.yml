@@ -1,0 +1,77 @@
+services:
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: poc-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      # --- KRaft mode (no ZooKeeper): broker + controller in one node ---
+      - KAFKA_NODE_ID=1
+      - KAFKA_PROCESS_ROLES=broker,controller
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:29093
+      - KAFKA_LISTENERS=PLAINTEXT://kafka:29092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://kafka:29093
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+      # --- single-node replication settings ---
+      - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+      - KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1
+      - KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1
+      - KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0
+      - KAFKA_AUTO_CREATE_TOPICS_ENABLE=true
+      # fixed cluster id so the KRaft metadata log formats deterministically
+      - CLUSTER_ID=MkU3OEVBNTcwNTJENDM2Qk
+
+  kafka-ui:
+    container_name: kafka-ui
+    image: provectuslabs/kafka-ui:latest
+    depends_on:
+      - kafka
+    ports:
+      - 8089:8080
+    environment:
+      KAFKA_CLUSTERS_0_NAME: poc-cqrs
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      DYNAMIC_CONFIG_ENABLED: 'true'
+
+  postgres-command:
+    image: postgres:16
+    container_name: poc-postgres-command
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=command_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgres_command_data:/var/lib/postgresql/data
+
+  postgres-query:
+    image: postgres:16
+    container_name: poc-postgres-query
+    ports:
+      - "5434:5432"
+    environment:
+      - POSTGRES_DB=query_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgres_query_data:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    container_name: poc-keycloak
+    command: start-dev --http-port=8081 --import-realm
+    ports:
+      - "8081:8081"
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_DB=dev-file
+    volumes:
+      - ./infra/keycloak:/opt/keycloak/data/import
+
+volumes:
+  postgres_command_data:
+  postgres_query_data:

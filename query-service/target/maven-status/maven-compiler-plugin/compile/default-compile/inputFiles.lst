@@ -1,0 +1,14 @@
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/QueryServiceApplication.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/config/KafkaConsumerConfig.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/config/SecurityConfig.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/controller/EventAuditController.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/controller/OrderQueryController.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/entity/EventAuditEntity.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/entity/OrderViewEntity.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/repository/EventAuditRepository.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/repository/OrderViewRepository.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/service/EventProjectionService.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/service/OrderQueryService.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/tools/EventAuditResponse.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/tools/OrderPlacedEvent.java
+/Users/vidit/Projects/simform/POC/java-poc-kafka-cqrs/query-service/src/main/java/com/poc/query/tools/OrderViewResponse.java
